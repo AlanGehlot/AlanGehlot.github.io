@@ -657,6 +657,16 @@ code {
   color: rgba(255, 255, 255, 0.82);
 }
 
+.hero-name {
+  display: inline-block;
+  color: #ffffff;
+  -webkit-text-stroke: 3px #000000;
+  paint-order: stroke fill;
+  border-bottom: 3px solid #ffffff;
+  padding-bottom: 2px;
+  line-height: 0.98;
+}
+
 .hero-subtitle {
   margin: 24px 0 0;
   max-width: 490px;
