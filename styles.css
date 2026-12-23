@@ -21,11 +21,11 @@
   --line-light: rgba(0, 0, 0, 0.13);
   --line-light-strong: rgba(0, 0, 0, 0.32);
 
-  --font-display: "Archivo", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  --font-sans: "Work Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  --font-editorial: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-mono: "Courier Prime", "Courier New", ui-monospace, monospace;
-  --accent-warm: #e4cfa0;
+  --font-display: "Helvetica Neue", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --font-sans: "Helvetica Neue", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --font-editorial: "Helvetica Neue", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --font-mono: "Helvetica Neue", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --accent-pure: #ffffff;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.32, 1.28, 0.64, 1);
@@ -110,9 +110,10 @@ code {
 }
 
 .mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.72rem;
-  letter-spacing: 0.07em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -654,21 +655,20 @@ code {
 .hero-title {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(2.85rem, 6.2vw, 5.4rem);
+  font-weight: 700;
+  font-size: clamp(2.85rem, 6vw, 5.2rem);
   line-height: 0.98;
-  letter-spacing: -0.04em;
-  color: var(--ink-light);
+  letter-spacing: -0.035em;
+  color: #ffffff;
   text-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.14),
-    0 4px 0 rgba(0, 0, 0, 0.24),
-    0 14px 32px rgba(0, 0, 0, 0.55),
-    0 32px 68px rgba(0, 0, 0, 0.45);
+    0 10px 30px rgba(0, 0, 0, 0.55),
+    0 24px 56px rgba(0, 0, 0, 0.42);
 }
 
 .hero-title em {
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .hero-subtitle {
@@ -804,10 +804,10 @@ code {
 .section-title {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(2.25rem, 4.4vw, 3.65rem);
-  line-height: 1.02;
-  letter-spacing: -0.038em;
+  font-weight: 700;
+  font-size: clamp(2.15rem, 4.2vw, 3.45rem);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
 }
 
 /* ==========================================================================
@@ -984,13 +984,12 @@ code {
 
 .spread-heading {
   margin: 0;
-  font-size: clamp(2rem, 3.8vw, 3.35rem);
-  font-weight: 500;
+  font-size: clamp(1.95rem, 3.6vw, 3.15rem);
+  font-weight: 700;
   line-height: 1.06;
-  letter-spacing: -0.036em;
-  text-shadow:
-    0 3px 0 rgba(0, 0, 0, 0.22),
-    0 16px 38px rgba(0, 0, 0, 0.42);
+  letter-spacing: -0.032em;
+  color: #ffffff;
+  text-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
 }
 
 .spread-copy {
@@ -1276,12 +1275,13 @@ code {
 }
 
 .work-dossier-head > span {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: 0.96rem;
-  letter-spacing: 0.01em;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
   text-transform: none;
-  color: var(--accent-warm);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .work-card.is-expanded .work-dossier-head {
@@ -1347,23 +1347,24 @@ code {
 
 .dossier-title {
   margin: 0 0 10px;
-  font-family: var(--font-editorial);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.06;
-  color: #f7f2e7;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.7vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: #ffffff;
 }
 
 .dossier-desc {
   margin: 0 0 26px;
   max-width: 72ch;
-  font-size: 0.98rem;
-  line-height: 1.7;
-  color: rgba(247, 242, 231, 0.8);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
 }
 
-/* Open editorial spread — NO flat grey AI divider lines or wireframe boxes */
+/* Pure monochrome open editorial layout — NO yellow/gold, NO wireframe box */
 .dossier-grid {
   position: relative;
   display: grid;
@@ -1382,8 +1383,8 @@ code {
   height: 1px;
   background: linear-gradient(
     to right,
-    rgba(228, 207, 160, 0.55) 0%,
-    rgba(228, 207, 160, 0.14) 55%,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.1) 55%,
     transparent 100%
   );
 }
@@ -1402,54 +1403,55 @@ code {
   width: 1px;
   background: linear-gradient(
     to bottom,
-    rgba(228, 207, 160, 0.45),
-    rgba(228, 207, 160, 0.08)
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.05)
   );
 }
 
 .dossier-label {
   display: inline-block;
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 1.04rem;
-  letter-spacing: 0.01em;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.84rem;
+  letter-spacing: -0.01em;
   text-transform: none;
-  color: var(--accent-warm);
+  color: #ffffff;
   margin-bottom: 8px;
 }
 
 .dossier-detail {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 0.96rem;
-  line-height: 1.62;
-  color: #f5f1e8;
+  font-size: 0.93rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
 }
 
-/* Warm architectural margin note instead of flat wireframe box */
+/* Clean pure black/white left-accented spec strip */
 .dossier-method-box {
   position: relative;
   padding: 18px 22px 20px 24px;
   margin-bottom: 26px;
-  border-left: 2px solid var(--accent-warm);
-  border-radius: 2px 16px 16px 2px;
+  border-left: 2px solid rgba(255, 255, 255, 0.78);
+  border-radius: 2px 12px 12px 2px;
   background: linear-gradient(
     115deg,
-    rgba(228, 207, 160, 0.12) 0%,
-    rgba(228, 207, 160, 0.03) 48%,
-    rgba(255, 255, 255, 0.01) 100%
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.02) 55%,
+    rgba(255, 255, 255, 0.005) 100%
   );
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
 }
 
 .dossier-method {
   margin: 0;
-  font-family: var(--font-editorial);
-  font-size: 1.02rem;
-  line-height: 1.68;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.66;
   letter-spacing: -0.005em;
-  color: #f4ecda;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .dossier-links {
@@ -1744,18 +1746,18 @@ code {
 .contact-headline {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 5.8vw, 4.8rem);
   line-height: 0.98;
-  letter-spacing: -0.04em;
-  text-shadow:
-    0 3px 0 rgba(0, 0, 0, 0.24),
-    0 18px 40px rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  text-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
 }
 
 .contact-headline em {
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .backcover-note {
