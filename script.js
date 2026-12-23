@@ -218,7 +218,7 @@ const I18N = {
     "journey.kicker": "In Frame & Ahead",
     "journey.title": "Moments & Direction.",
     "journey.intro":
-      "A space to drop real snapshots along the way — studying, building, and figuring things out over the next few years in Brussels.",
+      "My gallery of the journey, since the journey is more beautiful than the destination itself.",
     "h1.step": "2026 · Now",
     "h1.title": "B.Sc. Business Economics",
     "h1.copy":
@@ -310,7 +310,7 @@ const I18N = {
     "journey.kicker": "In Beeld & Vooruit",
     "journey.title": "Momenten & Richting.",
     "journey.intro":
-      "Een plek voor echte foto’s onderweg — studeren, bouwen en mijn weg vinden tijdens de komende jaren in Brussel.",
+      "Mijn galerij van de reis, want de reis zelf is mooier dan de bestemming.",
     "h1.step": "2026 · Nu",
     "h1.title": "Ba. Bedrijfseconomie",
     "h1.copy":
