@@ -434,18 +434,6 @@ const mobileLinks = document.querySelectorAll(".mobile-link");
 const projectList = document.getElementById("projectList");
 const filterBtns = document.querySelectorAll(".filter-btn");
 
-const modal = document.getElementById("projectModal");
-const modalClose = document.getElementById("modalClose");
-const modalMeta = document.getElementById("modalMeta");
-const modalPreview = document.getElementById("modalPreview");
-const modalTitle = document.getElementById("modalTitle");
-const modalDesc = document.getElementById("modalDesc");
-const modalStack = document.getElementById("modalStack");
-const modalTakeaway = document.getElementById("modalTakeaway");
-const modalMethod = document.getElementById("modalMethod");
-const modalLive = document.getElementById("modalLive");
-const modalRepo = document.getElementById("modalRepo");
-
 const copyEmailBtn = document.getElementById("copyEmailBtn");
 const copyBadge = document.getElementById("copyBadge");
 
@@ -460,43 +448,174 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
    Render Projects & Filtering
    ========================================================================== */
 
+/* ==========================================================================
+   In-Place Transformer Project Cards (NO popup!)
+   - Off-white bottom flap slides UP behind the black casing
+   - Black casing squeezes & expands downward to transform into full spec
+   ========================================================================== */
+
+let expandedProjectId = null;
+
 function renderProjects() {
   if (!projectList) return;
   const activeFilterBtn = document.querySelector(".filter-btn.is-active");
   const activeFilter = activeFilterBtn ? activeFilterBtn.dataset.filter : "all";
 
+  // Collapse if the active filter hides the currently expanded card
+  if (expandedProjectId) {
+    const stillVisible = PROJECTS.find(
+      (p) => p.id === expandedProjectId && (activeFilter === "all" || p.category === activeFilter)
+    );
+    if (!stillVisible) expandedProjectId = null;
+  }
+
   projectList.innerHTML = PROJECTS.map((raw) => {
     const project = getLocalizedProject(raw);
     const hidden = activeFilter !== "all" && project.category !== activeFilter;
+    const expanded = expandedProjectId === project.id;
     return `
-      <button
-        type="button"
-        class="work-card reveal is-visible${hidden ? " is-hidden" : ""}"
+      <article
+        class="work-card reveal is-visible${hidden ? " is-hidden" : ""}${expanded ? " is-expanded" : ""}"
         data-id="${project.id}"
         data-category="${project.category}"
       >
-        <div class="work-card-media" aria-hidden="true">
-          ${project.artwork()}
-        </div>
-        <div class="work-card-body">
-          <div class="work-card-meta mono">
-            <span>${project.num} / ${project.categoryLabel}</span>
-            <span>${project.year}</span>
+        <!-- Top BLACK casing: diagram squeezes & expands into full actuarial dossier -->
+        <div class="work-card-black">
+          <div class="work-dossier-head">
+            <span class="mono">${project.num} / ${project.categoryLabel} · ${project.year}</span>
+            <button
+              type="button"
+              class="work-dossier-close mono"
+              data-close="${project.id}"
+              aria-label="${t("modal.close")}"
+            >
+              ${t("modal.close")}
+            </button>
           </div>
-          <h3 class="work-card-title">${project.title}</h3>
-          <p class="work-card-summary">${project.summary}</p>
-          <div class="work-card-foot mono">
-            <span>${project.stack}</span>
-            <span class="work-card-arrow" aria-hidden="true">${t("work.open")}</span>
+
+          <div
+            class="work-card-media"
+            data-toggle="${project.id}"
+            role="button"
+            tabindex="0"
+            aria-expanded="${String(expanded)}"
+            aria-label="${project.title}"
+          >
+            ${project.artwork()}
+          </div>
+
+          <div class="work-card-dossier" aria-hidden="${String(!expanded)}">
+            <div class="work-card-dossier-inner">
+              <div class="work-dossier-content">
+                <h3 class="dossier-title">${project.title}</h3>
+                <p class="dossier-desc">${project.description}</p>
+
+                <div class="dossier-grid">
+                  <div>
+                    <span class="mono dossier-label">${t("modal.stack")}</span>
+                    <p class="dossier-detail">${project.stack}</p>
+                  </div>
+                  <div>
+                    <span class="mono dossier-label">${t("modal.hard")}</span>
+                    <p class="dossier-detail">${project.takeaway}</p>
+                  </div>
+                </div>
+
+                <div class="dossier-method-box">
+                  <span class="mono dossier-label">${t("modal.method")}</span>
+                  <p class="dossier-method">${project.method || ""}</p>
+                </div>
+
+                <div class="dossier-links">
+                  <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-light">${t("modal.live")}</a>
+                  <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">${t("modal.repo")}</a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </button>
+
+        <!-- Bottom OFF-WHITE flap: slides UP behind the black casing on open -->
+        <div class="work-card-paper-wrap" aria-hidden="${String(expanded)}">
+          <div class="work-card-paper-clip">
+            <button
+              type="button"
+              class="work-card-body"
+              style="width: 100%; text-align: left;"
+              data-toggle="${project.id}"
+            >
+              <div class="work-card-meta mono">
+                <span>${project.num} / ${project.categoryLabel}</span>
+                <span>${project.year}</span>
+              </div>
+              <h3 class="work-card-title">${project.title}</h3>
+              <p class="work-card-summary">${project.summary}</p>
+              <div class="work-card-foot mono">
+                <span>${project.stack}</span>
+                <span class="work-card-arrow" aria-hidden="true">${t("work.open")}</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </article>
     `;
   }).join("");
 
   projectList.classList.toggle("is-filtered", activeFilter !== "all");
+  projectList.classList.toggle("has-expanded", Boolean(expandedProjectId));
+
+  // Wire toggle & close actions
+  projectList.querySelectorAll("[data-toggle]").forEach((el) => {
+    el.addEventListener("click", () => toggleProjectCard(el.dataset.toggle));
+    el.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleProjectCard(el.dataset.toggle);
+      }
+    });
+  });
+
+  projectList.querySelectorAll("[data-close]").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      toggleProjectCard(btn.dataset.close, false);
+    });
+  });
+}
+
+function toggleProjectCard(id, forceOpen) {
+  const nextId = typeof forceOpen === "boolean"
+    ? (forceOpen ? id : null)
+    : (expandedProjectId === id ? null : id);
+
+  expandedProjectId = nextId;
+  projectList.classList.toggle("has-expanded", Boolean(expandedProjectId));
+
   projectList.querySelectorAll(".work-card").forEach((card) => {
-    card.addEventListener("click", () => openProjectModal(card.dataset.id));
+    const isTarget = card.dataset.id === expandedProjectId;
+    const wasExpanded = card.classList.contains("is-expanded");
+
+    card.classList.toggle("is-expanded", isTarget);
+
+    const media = card.querySelector(".work-card-media");
+    const dossier = card.querySelector(".work-card-dossier");
+    const paper = card.querySelector(".work-card-paper-wrap");
+    if (media) media.setAttribute("aria-expanded", String(isTarget));
+    if (dossier) dossier.setAttribute("aria-hidden", String(!isTarget));
+    if (paper) paper.setAttribute("aria-hidden", String(isTarget));
+
+    if (isTarget || wasExpanded) {
+      card.classList.remove("is-transforming");
+      void card.offsetWidth;
+      card.classList.add("is-transforming");
+      setTimeout(() => card.classList.remove("is-transforming"), 650);
+    }
+
+    if (isTarget) {
+      setTimeout(() => {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 140);
+    }
   });
 }
 
@@ -524,10 +643,6 @@ function applyLanguage(lang) {
 
   renderProjects();
 
-  if (modal && modal.classList.contains("is-open") && modal.dataset.openId) {
-    populateProjectModal(modal.dataset.openId);
-  }
-
   try {
     localStorage.setItem("portfolio_lang", currentLang);
   } catch {
@@ -551,64 +666,20 @@ filterBtns.forEach((btn) => {
       b.setAttribute("aria-selected", String(active));
     });
 
+    expandedProjectId = null;
+    projectList.classList.remove("has-expanded");
     projectList.classList.toggle("is-filtered", filter !== "all");
     projectList.querySelectorAll(".work-card").forEach((card) => {
       const show = filter === "all" || card.dataset.category === filter;
       card.classList.toggle("is-hidden", !show);
+      card.classList.remove("is-expanded");
     });
   });
 });
 
-/* ==========================================================================
-   Project Modal
-   ========================================================================== */
-
-let lastFocusedEl = null;
-
-function populateProjectModal(id) {
-  const raw = PROJECTS.find((item) => item.id === id);
-  if (!raw) return;
-  const project = getLocalizedProject(raw);
-
-  modal.dataset.openId = project.id;
-  modalMeta.textContent = `${project.num} / ${project.categoryLabel} · ${project.year}`;
-  modalPreview.innerHTML = project.artwork();
-  modalTitle.textContent = project.title;
-  modalDesc.textContent = project.description;
-  modalStack.textContent = project.stack;
-  modalTakeaway.textContent = project.takeaway;
-  if (modalMethod) modalMethod.textContent = project.method || "";
-  modalLive.href = project.liveUrl;
-  modalRepo.href = project.repoUrl;
-}
-
-function openProjectModal(id) {
-  const project = PROJECTS.find((item) => item.id === id);
-  if (!project) return;
-
-  lastFocusedEl = document.activeElement;
-  populateProjectModal(id);
-
-  modal.classList.add("is-open");
-  modal.setAttribute("aria-hidden", "false");
-  document.body.classList.add("modal-open");
-  modalClose.focus();
-}
-
-function closeProjectModal() {
-  modal.classList.remove("is-open");
-  modal.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("modal-open");
-  if (lastFocusedEl) lastFocusedEl.focus();
-}
-
-modalClose.addEventListener("click", closeProjectModal);
-modal.addEventListener("click", (event) => {
-  if (event.target === modal) closeProjectModal();
-});
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && modal.classList.contains("is-open")) {
-    closeProjectModal();
+  if (event.key === "Escape" && expandedProjectId) {
+    toggleProjectCard(expandedProjectId, false);
   }
   if (event.key === "Escape" && contactModal && contactModal.classList.contains("is-open")) {
     closeContactModal();

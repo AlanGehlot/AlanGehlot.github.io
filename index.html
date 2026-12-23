@@ -10,11 +10,11 @@
     content="Alan Gehlot — Bachelor's in Business Economics (Business Technology) at VUB Brussels. Exploring systems, quantitative finance, and software engineering."
   />
 
-  <!-- Grounded European neo-grotesque + technical mono: Schibsted Grotesk + IBM Plex Mono -->
+  <!-- Distinctive print-ledger typography: Archivo (display) + Work Sans (body) + Courier Prime (typewriter mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
     rel="stylesheet"
   />
 
@@ -526,56 +526,7 @@
     </div>
   </div>
 
-  <!-- Project Detail Modal -->
-  <div
-    class="modal-backdrop"
-    id="projectModal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modalTitle"
-    aria-hidden="true"
-  >
-    <div class="modal-sheet">
-      <div class="modal-top">
-        <span class="mono modal-meta" id="modalMeta">01 / Quant · 2026</span>
-        <button
-          type="button"
-          class="modal-close mono"
-          id="modalClose"
-          aria-label="Close project details"
-          data-i18n="modal.close"
-        >
-          Close ✕
-        </button>
-      </div>
-
-      <div class="modal-preview" id="modalPreview" aria-hidden="true"></div>
-
-      <h3 class="modal-title" id="modalTitle">Project Title</h3>
-      <p class="modal-desc" id="modalDesc"></p>
-
-      <div class="modal-grid">
-        <div>
-          <span class="mono modal-label" data-i18n="modal.stack">Stack</span>
-          <p id="modalStack" class="modal-detail"></p>
-        </div>
-        <div>
-          <span class="mono modal-label" data-i18n="modal.hard">Why it’s hard</span>
-          <p id="modalTakeaway" class="modal-detail"></p>
-        </div>
-      </div>
-
-      <div class="modal-math-box">
-        <span class="mono modal-label" data-i18n="modal.method">Core Method &amp; Spec</span>
-        <p id="modalMethod" class="modal-method"></p>
-      </div>
-
-      <div class="modal-links">
-        <a href="#" class="btn btn-dark" id="modalLive" data-i18n="modal.live">Live preview ↗</a>
-        <a href="#" class="btn btn-outline-dark" id="modalRepo" data-i18n="modal.repo">Source code ↗</a>
-      </div>
-    </div>
-  </div>
+  <!-- (Project popup removed — each project card now transforms directly in place) -->
 
   <script src="script.js"></script>
 </body>
