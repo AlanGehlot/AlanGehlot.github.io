@@ -23,7 +23,9 @@
 
   --font-display: "Archivo", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   --font-sans: "Work Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-editorial: "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: "Courier Prime", "Courier New", ui-monospace, monospace;
+  --accent-warm: #e4cfa0;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.32, 1.28, 0.64, 1);
@@ -788,15 +790,15 @@ code {
 }
 
 .section-light {
-  background: rgba(232, 229, 220, 0.95);
+  background: rgba(232, 229, 220, 0.64);
   color: var(--ink-dark);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-top: 1px solid rgba(232, 229, 220, 0.72);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(255, 255, 255, 0.42);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.16);
   box-shadow:
-    0 -28px 80px rgba(0, 0, 0, 0.45),
-    0 28px 80px rgba(0, 0, 0, 0.48);
+    0 -28px 80px rgba(0, 0, 0, 0.36),
+    0 28px 80px rgba(0, 0, 0, 0.42);
 }
 
 .section-title {
@@ -1273,6 +1275,15 @@ code {
     transform 0.42s var(--ease);
 }
 
+.work-dossier-head > span {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 0.96rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--accent-warm);
+}
+
 .work-card.is-expanded .work-dossier-head {
   opacity: 1;
   transform: translateY(0);
@@ -1336,59 +1347,109 @@ code {
 
 .dossier-title {
   margin: 0 0 10px;
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
-  font-weight: 600;
-  letter-spacing: -0.028em;
-  line-height: 1.08;
-  color: var(--ink-light);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  color: #f7f2e7;
 }
 
 .dossier-desc {
-  margin: 0 0 22px;
-  max-width: 78ch;
-  font-size: 0.94rem;
-  line-height: 1.65;
-  color: rgba(245, 245, 243, 0.78);
+  margin: 0 0 26px;
+  max-width: 72ch;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: rgba(247, 242, 231, 0.8);
 }
 
+/* Open editorial spread — NO flat grey AI divider lines or wireframe boxes */
 .dossier-grid {
+  position: relative;
   display: grid;
-  grid-template-columns: 0.65fr 1.35fr;
-  gap: 24px;
-  padding: 18px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  margin-bottom: 18px;
+  grid-template-columns: 0.62fr 1.38fr;
+  gap: 32px;
+  padding: 22px 0 26px;
+  margin-bottom: 22px;
+}
+
+.dossier-grid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    rgba(228, 207, 160, 0.55) 0%,
+    rgba(228, 207, 160, 0.14) 55%,
+    transparent 100%
+  );
+}
+
+.dossier-grid > div + div {
+  position: relative;
+  padding-left: 28px;
+}
+
+.dossier-grid > div + div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    rgba(228, 207, 160, 0.45),
+    rgba(228, 207, 160, 0.08)
+  );
 }
 
 .dossier-label {
-  display: block;
-  font-size: 0.66rem;
-  color: rgba(245, 245, 243, 0.48);
-  margin-bottom: 6px;
+  display: inline-block;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.04rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--accent-warm);
+  margin-bottom: 8px;
 }
 
 .dossier-detail {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.56;
-  color: var(--ink-light);
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: #f5f1e8;
 }
 
+/* Warm architectural margin note instead of flat wireframe box */
 .dossier-method-box {
-  padding: 14px 16px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  margin-bottom: 22px;
+  position: relative;
+  padding: 18px 22px 20px 24px;
+  margin-bottom: 26px;
+  border-left: 2px solid var(--accent-warm);
+  border-radius: 2px 16px 16px 2px;
+  background: linear-gradient(
+    115deg,
+    rgba(228, 207, 160, 0.12) 0%,
+    rgba(228, 207, 160, 0.03) 48%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
 }
 
 .dossier-method {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1.62;
-  color: rgba(245, 245, 243, 0.92);
+  font-family: var(--font-editorial);
+  font-size: 1.02rem;
+  line-height: 1.68;
+  letter-spacing: -0.005em;
+  color: #f4ecda;
 }
 
 .dossier-links {
@@ -1419,8 +1480,10 @@ code {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background: #efece4;
-  border: 1px solid var(--line-light);
+  background: rgba(239, 236, 228, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(11, 11, 11, 0.16);
   border-top: 0;
   transform: translate3d(0, 0, 0);
   opacity: 1;
@@ -1489,7 +1552,15 @@ code {
 @media (max-width: 720px) {
   .dossier-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 18px;
+  }
+
+  .dossier-grid > div + div {
+    padding-left: 0;
+  }
+
+  .dossier-grid > div + div::before {
+    display: none;
   }
 
   .work-dossier-content {

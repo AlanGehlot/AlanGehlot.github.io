@@ -512,18 +512,18 @@ function renderProjects() {
 
                 <div class="dossier-grid">
                   <div>
-                    <span class="mono dossier-label">${t("modal.stack")}</span>
+                    <span class="dossier-label">${t("modal.stack")}</span>
                     <p class="dossier-detail">${project.stack}</p>
                   </div>
                   <div>
-                    <span class="mono dossier-label">${t("modal.hard")}</span>
+                    <span class="dossier-label">${t("modal.hard")}</span>
                     <p class="dossier-detail">${project.takeaway}</p>
                   </div>
                 </div>
 
                 <div class="dossier-method-box">
-                  <span class="mono dossier-label">${t("modal.method")}</span>
-                  <p class="dossier-method">${project.method || ""}</p>
+                  <span class="dossier-label">${t("modal.method")}</span>
+                  <p class="dossier-method">${(project.method || "").replace(/->/g, "→")}</p>
                 </div>
 
                 <div class="dossier-links">
