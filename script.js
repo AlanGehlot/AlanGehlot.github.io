@@ -897,34 +897,38 @@ function applyDepthTransforms() {
 
   // Far plane: fixed background video gently counter-shifts with pointer for 3D depth
   if (!prefersReducedMotion && heroMedia) {
-    const bgX = (-pointerX * 14).toFixed(2);
-    const bgY = (-pointerY * 10).toFixed(2);
+    const bgX = (-pointerX * 14).toFixed(1);
+    const bgY = (-pointerY * 10).toFixed(1);
     heroMedia.style.transform = `translate3d(${bgX}px, ${bgY}px, 0) scale(1.06)`;
   }
 
-  // Hero foreground floats in 3D and recedes smoothly as you scroll over the fixed BG
+  // Hero foreground stays razor-sharp (transform: none) at top; recedes only when scrolling
   if (!prefersReducedMotion && heroContent) {
-    const scrollLiftY = (scrollY * -0.18).toFixed(1);
-    const scrollScale = Math.max(0.88, 1 - heroRatio * 0.1).toFixed(3);
-    const scrollTiltX = (Math.min(12, heroRatio * 10)).toFixed(2);
-    const scrollFade = Math.max(0, 1 - heroRatio * 1.15).toFixed(3);
-
-    heroContent.style.transform = `translate3d(0, ${scrollLiftY}px, 0) scale(${scrollScale}) rotateX(${scrollTiltX}deg)`;
-    heroContent.style.opacity = String(scrollFade);
+    if (scrollY > 4) {
+      const scrollLiftY = Math.round(scrollY * -0.18);
+      const scrollScale = Math.max(0.92, 1 - heroRatio * 0.08).toFixed(3);
+      const scrollFade = Math.max(0, 1 - heroRatio * 1.15).toFixed(3);
+      heroContent.style.transform = `translate3d(0, ${scrollLiftY}px, 0) scale(${scrollScale})`;
+      heroContent.style.opacity = String(scrollFade);
+    } else {
+      heroContent.style.transform = "";
+      heroContent.style.opacity = "";
+    }
   }
 
-  // Subtle interactive pointer 3D tilt on hero headline layers
-  if (!prefersReducedMotion && !isCoarsePointer && heroDepth) {
-    const rotY = (pointerX * 3.2).toFixed(2);
-    const rotX = (-pointerY * 2.6).toFixed(2);
-    heroDepth.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
-
+  // Crisp integer pixel parallax on hero layers (no blurry rotateX/Y on text!)
+  if (!prefersReducedMotion && !isCoarsePointer) {
+    const nearZero = Math.abs(pointerX) < 0.01 && Math.abs(pointerY) < 0.01;
     depthLayers.forEach((layer) => {
       if (!layer.classList.contains("is-visible")) return;
-      const strength = Number(layer.dataset.depth || 14);
-      const lx = (pointerX * strength).toFixed(2);
-      const ly = (pointerY * (strength * 0.65)).toFixed(2);
-      layer.style.transform = `translate3d(${lx}px, ${ly}px, ${strength}px)`;
+      if (nearZero) {
+        layer.style.transform = "";
+        return;
+      }
+      const strength = Number(layer.dataset.depth || 12);
+      const lx = Math.round(pointerX * strength);
+      const ly = Math.round(pointerY * (strength * 0.55));
+      layer.style.transform = `translate(${lx}px, ${ly}px)`;
     });
   }
 }
