@@ -168,7 +168,7 @@ const I18N = {
     "nav.cta": "Contact me",
     "mobile.sub": "B.Sc. Business Economics · VUB Brussels",
     "hero.label": "Alan Gehlot — Portfolio & About",
-    "hero.title": "Starting quiet,<br />building <em>things that last.</em>",
+    "hero.title": "Hello! I’m Alan.<br /><em>An undergrad student in BBE at VUB, and soon an actuary after my master’s.</em>",
     "hero.subtitle":
       "Undergraduate in Business Economics specializing in Business Technology at VUB Brussels — aiming toward Actuarial and Financial Engineering.",
     "hero.ctaWork": "Selected work ↓",
@@ -260,7 +260,7 @@ const I18N = {
     "nav.cta": "Contacteer mij",
     "mobile.sub": "Ba. Bedrijfseconomie · VUB Brussel",
     "hero.label": "Alan Gehlot — Portfolio & Over mij",
-    "hero.title": "Rustig beginnen,<br />bouwen aan <em>wat blijft.</em>",
+    "hero.title": "Hallo! Ik ben Alan.<br /><em>Bachelorstudent BBE aan de VUB, en binnenkort actuaris na mijn master.</em>",
     "hero.subtitle":
       "Bachelorstudent Bedrijfseconomie (specialisatie Bedrijfstechnologie) aan de VUB Brussel — met het oog op Actuariële en Financiële Ingenieurswetenschappen.",
     "hero.ctaWork": "Geselecteerd werk ↓",

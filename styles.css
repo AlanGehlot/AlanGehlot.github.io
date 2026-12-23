@@ -656,9 +656,9 @@ code {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.85rem, 6vw, 5.2rem);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.15rem, 4.4vw, 3.85rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
   color: #ffffff;
   text-shadow:
     0 10px 30px rgba(0, 0, 0, 0.55),
@@ -667,8 +667,8 @@ code {
 
 .hero-title em {
   font-style: normal;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.72);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .hero-subtitle {
