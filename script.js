@@ -399,13 +399,27 @@ const PROJECTS_NL = {
   },
 };
 
-let currentLang = "en";
-try {
-  const saved = localStorage.getItem("portfolio_lang");
-  if (saved === "nl" || saved === "en") currentLang = saved;
-} catch {
-  // Ignore storage errors
+function detectInitialLanguage() {
+  try {
+    const saved = localStorage.getItem("portfolio_lang");
+    if (saved === "nl" || saved === "en") return saved;
+  } catch {
+    // Ignore storage errors
+  }
+
+  const langs = Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || "en"];
+
+  for (const raw of langs) {
+    const code = String(raw || "").toLowerCase();
+    if (code.startsWith("nl")) return "nl";
+    if (code.startsWith("en")) return "en";
+  }
+  return "en";
 }
+
+let currentLang = detectInitialLanguage();
 
 function t(key) {
   return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
