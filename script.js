@@ -1,4 +1,12 @@
 /* ==========================================================================
+   Photo Slots Toggle
+   Set to `true` once you drop your real images into `assets/photos/`.
+   ========================================================================== */
+
+const SHOW_PHOTO_SLOTS = false;
+document.documentElement.dataset.photos = SHOW_PHOTO_SLOTS ? "on" : "off";
+
+/* ==========================================================================
    Easy-to-edit Portfolio Content
    Replace these placeholder entries as you build projects during your degree.
    ========================================================================== */

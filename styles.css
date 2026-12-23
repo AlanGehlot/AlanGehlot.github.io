@@ -811,6 +811,21 @@ code {
   transition: transform 0.55s var(--ease);
 }
 
+/* Single switch: html[data-photos="off"] hides empty photo slots cleanly with balanced layouts */
+html[data-photos="off"] .photo-plate,
+html[data-photos="off"] .contact-sheet {
+  display: none;
+}
+
+html[data-photos="off"] .spread-grid {
+  grid-template-columns: 1fr;
+  max-width: 820px;
+}
+
+html[data-photos="off"] .horizon-grid {
+  margin-top: 24px;
+}
+
 .plate-frame {
   position: relative;
   width: 100%;
