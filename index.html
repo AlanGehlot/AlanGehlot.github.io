@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090909" />
+  <title>Alan Gehlot — Portfolio</title>
+  <meta
+    name="description"
+    content="Alan Gehlot — Bachelor's in Business Economics (Business Technology) at VUB Brussels. Exploring systems, quantitative finance, and software engineering."
+  />
+
+  <!-- Grounded European neo-grotesque + technical mono: Schibsted Grotesk + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Custom Minimal Scroll Slider (notes removed) -->
+  <aside
+    class="joke-scrollbar"
+    id="jokeScrollbar"
+    aria-label="Page scroll slider"
+  >
+    <div class="joke-track" id="jokeTrack">
+      <div class="joke-fill" id="jokeFill"></div>
+      <div class="joke-thumb" id="jokeThumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Scroll position">
+        <span class="joke-reticle" aria-hidden="true"></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Subtle scroll progress hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Fixed Minimal Navigation (no logo/name on top left) -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-inner">
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#work" data-i18n="nav.work">Work</a>
+        <a href="#journey" data-i18n="nav.journey">Journey</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="nav-prompt" data-i18n="nav.prompt">Found me interesting?</span>
+        <button type="button" class="nav-cta" id="openContactModal" data-i18n="nav.cta">
+          Contact me
+        </button>
+        <button
+          type="button"
+          class="lang-toggle mono"
+          id="langToggle"
+          aria-label="Switch language to Dutch"
+        >
+          <span class="lang-opt is-active" data-lang="en">EN</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-opt" data-lang="nl">NL</span>
+        </button>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <a href="#about" class="mobile-link" data-i18n="nav.about">About</a>
+      <a href="#work" class="mobile-link" data-i18n="nav.work">Work</a>
+      <a href="#journey" class="mobile-link" data-i18n="nav.journey">Journey</a>
+      <a href="#contact" class="mobile-link" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="mobile-menu-footer">
+      <span class="mono" data-i18n="mobile.sub">B.Sc. Business Economics · VUB Brussels</span>
+      <a href="mailto:Alangehlot@gmail.com" class="mono">Alangehlot@gmail.com</a>
+    </div>
+  </div>
+
+  <!-- Fixed Full-Viewport Background Reel (stays locked while everything else scrolls) -->
+  <div class="bg-stage" id="bgStage" aria-hidden="true">
+    <div class="hero-media" id="heroMedia">
+      <video
+        id="heroVideo1"
+        class="hero-video hero-video--pond is-active"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+        poster="assets/hero-poster.jpg"
+      >
+        <source src="assets/hero-1.mp4" type="video/mp4" />
+      </video>
+      <video
+        id="heroVideo2"
+        class="hero-video hero-video--sky"
+        muted
+        playsinline
+        preload="auto"
+      >
+        <source src="assets/hero-2.mp4" type="video/mp4" />
+      </video>
+      <video
+        id="heroVideo3"
+        class="hero-video hero-video--transit"
+        muted
+        playsinline
+        preload="auto"
+      >
+        <source src="assets/hero-3.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-scrim"></div>
+      <div class="hero-flash" id="heroFlash"></div>
+      <div class="hero-grain"></div>
+    </div>
+  </div>
+
+  <main id="top" class="page-plane">
+    <!-- =================================================================
+         HERO — Foreground scrolls over fixed B&W video background
+         ================================================================= -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="hero-content container" id="heroContent">
+        <div class="hero-bottom">
+          <div class="hero-headline-block depth-stage" id="heroDepth">
+            <p class="mono hero-label reveal depth-layer" data-depth="26" data-delay="80" data-i18n="hero.label">
+              Alan Gehlot — Portfolio &amp; About
+            </p>
+            <h1 class="hero-title reveal depth-layer" data-depth="18" data-delay="140" data-i18n-html="hero.title">
+              Starting quiet,<br />
+              building <em>things that last.</em>
+            </h1>
+            <p class="hero-subtitle reveal depth-layer" data-depth="12" data-delay="220" data-i18n="hero.subtitle">
+              Undergraduate in Business Economics specializing in Business Technology at
+              VUB Brussels — aiming toward Actuarial and Financial Engineering.
+            </p>
+            <div class="hero-actions reveal depth-layer" data-depth="22" data-delay="300">
+              <a href="#work" class="btn btn-light" data-i18n="hero.ctaWork">Selected work ↓</a>
+              <a href="#about" class="btn btn-ghost" data-i18n="hero.ctaAbout">Read about me</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 01 — ABOUT: Asymmetric Photo + Monograph Spread
+         ================================================================= -->
+    <section class="section section-dark slide-about" id="about">
+      <div class="container">
+        <div class="spread-grid">
+          <!-- Left: Tall Portrait Photo Plate -->
+          <figure class="photo-plate plate-tall reveal" data-tilt>
+            <div class="plate-frame">
+              <div class="plate-placeholder" aria-hidden="true">
+                <span class="plate-crosshair"></span>
+                <span class="mono plate-slot-label" data-i18n="photo.slot1">Photo Slot 01</span>
+                <span class="plate-slot-hint">Drop <code>assets/photos/about-1.jpg</code></span>
+                <span class="plate-slot-ratio mono" data-i18n="photo.ratio1">Portrait · 4:5</span>
+              </div>
+              <img
+                src="assets/photos/about-1.jpg"
+                alt="Alan Gehlot portrait"
+                class="plate-img"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption class="plate-caption mono">
+              <span data-i18n="photo.cap1">Fig. 01 — Portrait</span>
+              <span data-i18n="photo.loc1">Brussels, BE</span>
+            </figcaption>
+          </figure>
+
+          <!-- Right: Sharp Editorial Bio + Colophon Specs + Secondary Photo -->
+          <div class="spread-right">
+            <h2 class="spread-heading reveal" data-i18n-html="about.heading">
+              Economics gives the question.<br />
+              Code builds the answer.
+            </h2>
+
+            <p class="spread-copy reveal" data-delay="80" data-i18n="about.copy">
+              I’m Alan Gehlot, starting my Bachelor’s in Business Economics with a
+              specialization in Business Technology at VUB Brussels. Most of my
+              time sits between markets, math, and writing software across C++,
+              C#, Python, R, and Go — building toward a Master’s in Actuarial
+              and Financial Engineering.
+            </p>
+
+            <!-- Printed-book colophon strip (no boxy AI cards) -->
+            <dl class="colophon-list reveal" data-delay="120">
+              <div class="colophon-item">
+                <dt class="mono" data-i18n="about.dtUniv">University</dt>
+                <dd data-i18n="about.ddUniv">VUB Brussels</dd>
+              </div>
+              <div class="colophon-item">
+                <dt class="mono" data-i18n="about.dtMajor">Major</dt>
+                <dd data-i18n="about.ddMajor">Business Economics — Business Technology</dd>
+              </div>
+              <div class="colophon-item">
+                <dt class="mono" data-i18n="about.dtNext">Next Step</dt>
+                <dd data-i18n="about.ddNext">M.Sc. Actuarial &amp; Financial Engineering</dd>
+              </div>
+              <div class="colophon-item">
+                <dt class="mono" data-i18n="about.dtStack">Stack</dt>
+                <dd>C++ · C# · Python · R · Go</dd>
+              </div>
+            </dl>
+
+            <!-- Offset Secondary Landscape Photo Plate -->
+            <figure class="photo-plate plate-wide reveal" data-delay="160" data-tilt>
+              <div class="plate-frame">
+                <div class="plate-placeholder" aria-hidden="true">
+                  <span class="plate-crosshair"></span>
+                  <span class="mono plate-slot-label" data-i18n="photo.slot2">Photo Slot 02</span>
+                  <span class="plate-slot-hint">Drop <code>assets/photos/about-2.jpg</code></span>
+                  <span class="plate-slot-ratio mono" data-i18n="photo.ratio2">Workspace / Campus · 16:10</span>
+                </div>
+                <img
+                  src="assets/photos/about-2.jpg"
+                  alt="Alan Gehlot workspace or campus moment"
+                  class="plate-img"
+                  onerror="this.remove()"
+                />
+              </div>
+              <figcaption class="plate-caption mono">
+                <span data-i18n="photo.cap2">Fig. 02 — Desk / Working</span>
+                <span data-i18n="photo.sub2">Placeholder frame</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 02 — SELECTED WORK: Off-White Asymmetric Magazine Grid
+         ================================================================= -->
+    <section class="section section-light slide-work" id="work">
+      <div class="container">
+        <div class="work-top">
+          <div class="reveal">
+            <span class="mono work-kicker" data-i18n="work.kicker">Archive / 2026</span>
+            <h2 class="section-title" data-i18n="work.title">Selected Work.</h2>
+          </div>
+
+          <div class="filter-bar reveal" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">
+              <span data-i18n="filter.all">All</span> <span class="mono count">04</span>
+            </button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="quant" data-i18n="filter.quant">
+              Quant
+            </button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="systems" data-i18n="filter.pricing">
+              Pricing
+            </button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="alm">
+              IFRS 17
+            </button>
+          </div>
+        </div>
+
+        <!-- Asymmetric 2-row bento grid injected from script.js -->
+        <div class="work-grid" id="projectList"></div>
+
+        <p class="work-footnote mono reveal" data-i18n-html="work.footnote">
+          Target actuarial &amp; financial engineering specs — edit progress and links in <code>script.js</code> as builds ship.
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 03 — JOURNEY & CONTACT SHEET: Photo Strip + 4-Col Roadmap
+         ================================================================= -->
+    <section class="section section-dark slide-journey" id="journey">
+      <div class="container">
+        <div class="journey-header reveal">
+          <div>
+            <span class="mono journey-kicker" data-i18n="journey.kicker">In Frame &amp; Ahead</span>
+            <h2 class="section-title" data-i18n="journey.title">Moments &amp; Direction.</h2>
+          </div>
+          <p class="journey-intro" data-i18n="journey.intro">
+            A space to drop real snapshots along the way — studying, building,
+            and figuring things out over the next few years in Brussels.
+          </p>
+        </div>
+
+        <!-- Staggered 3-Photo Contact Sheet -->
+        <div class="contact-sheet">
+          <figure class="photo-plate sheet-item sheet-a reveal" data-tilt>
+            <div class="plate-frame">
+              <div class="plate-placeholder" aria-hidden="true">
+                <span class="plate-crosshair"></span>
+                <span class="mono plate-slot-label" data-i18n="photo.slot3">Photo Slot 03</span>
+                <span class="plate-slot-hint"><code>assets/photos/moment-1.jpg</code></span>
+                <span class="plate-slot-ratio mono">4:5</span>
+              </div>
+              <img
+                src="assets/photos/moment-1.jpg"
+                alt="Moment at campus"
+                class="plate-img"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption class="plate-caption mono">
+              <span data-i18n="photo.cap3">03 — Campus / Lectures</span>
+              <span>VUB</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-plate sheet-item sheet-b reveal" data-delay="90" data-tilt>
+            <div class="plate-frame">
+              <div class="plate-placeholder" aria-hidden="true">
+                <span class="plate-crosshair"></span>
+                <span class="mono plate-slot-label" data-i18n="photo.slot4">Photo Slot 04</span>
+                <span class="plate-slot-hint"><code>assets/photos/moment-2.jpg</code></span>
+                <span class="plate-slot-ratio mono">4:3</span>
+              </div>
+              <img
+                src="assets/photos/moment-2.jpg"
+                alt="Coding or building late"
+                class="plate-img"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption class="plate-caption mono">
+              <span data-i18n="photo.cap4">04 — Building / Code</span>
+              <span data-i18n="photo.sub4">Late night</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-plate sheet-item sheet-c reveal" data-delay="180" data-tilt>
+            <div class="plate-frame">
+              <div class="plate-placeholder" aria-hidden="true">
+                <span class="plate-crosshair"></span>
+                <span class="mono plate-slot-label" data-i18n="photo.slot5">Photo Slot 05</span>
+                <span class="plate-slot-hint"><code>assets/photos/moment-3.jpg</code></span>
+                <span class="plate-slot-ratio mono">4:5</span>
+              </div>
+              <img
+                src="assets/photos/moment-3.jpg"
+                alt="Everyday snapshot in Brussels"
+                class="plate-img"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption class="plate-caption mono">
+              <span data-i18n="photo.cap5">05 — Life / Outside</span>
+              <span data-i18n="photo.sub5">Brussels</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- 4-Column Horizontal Academic Horizon -->
+        <div class="horizon-grid reveal" data-delay="100">
+          <div class="horizon-col is-active">
+            <span class="mono horizon-step" data-i18n="h1.step">2026 · Now</span>
+            <h3 data-i18n="h1.title">B.Sc. Business Economics</h3>
+            <p data-i18n="h1.copy">
+              Business Technology specialization at VUB Brussels. Strong core in
+              economics, math, statistics, and programming.
+            </p>
+          </div>
+
+          <div class="horizon-col">
+            <span class="mono horizon-step" data-i18n="h2.step">2027 · Year 02</span>
+            <h3 data-i18n="h2.title">Quant &amp; Systems</h3>
+            <p data-i18n="h2.copy">
+              Pushing econometrics, probability, and performance-focused builds
+              in C++, Go, Python, and R.
+            </p>
+          </div>
+
+          <div class="horizon-col">
+            <span class="mono horizon-step" data-i18n="h3.step">2028 · Year 03</span>
+            <h3 data-i18n="h3.title">Thesis &amp; Internships</h3>
+            <p data-i18n="h3.copy">
+              Bridging empirical finance with engineering ahead of graduation
+              across fintech, analytics, or risk teams.
+            </p>
+          </div>
+
+          <div class="horizon-col">
+            <span class="mono horizon-step" data-i18n="h4.step">Next · Master’s</span>
+            <h3 data-i18n="h4.title">Actuarial &amp; Financial Eng.</h3>
+            <p data-i18n="h4.copy">
+              Graduate specialization focused on stochastic modeling, pricing,
+              derivatives, and quantitative risk management.
+            </p>
+          </div>
+        </div>
+
+        <!-- Crisp Languages Bar -->
+        <div class="lang-strip reveal" data-delay="140">
+          <span class="mono lang-label" data-i18n="lang.working">Working with</span>
+          <div class="lang-pills">
+            <span class="lang-pill">C++</span>
+            <span class="lang-pill">C#</span>
+            <span class="lang-pill">Python</span>
+            <span class="lang-pill">R</span>
+            <span class="lang-pill">Go</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 04 — CONTACT: Minimalist Back-Cover Colophon
+         ================================================================= -->
+    <section class="section section-contact slide-contact" id="contact">
+      <div class="container">
+        <div class="backcover-grid">
+          <div class="backcover-left reveal">
+            <h2 class="contact-headline" data-i18n-html="contact.headline">
+              Got a problem<br />
+              <em>worth building?</em>
+            </h2>
+            <p class="backcover-note" data-i18n="contact.note">
+              Always open to interesting conversations about economics, quant
+              modeling, systems code, or collaborations.
+            </p>
+          </div>
+
+          <div class="backcover-right reveal" data-delay="100">
+            <div class="contact-action-stack">
+              <span class="mono contact-micro" data-i18n="contact.emailLabel">Email</span>
+              <button
+                type="button"
+                class="email-copy-btn"
+                id="copyEmailBtn"
+                data-email="Alangehlot@gmail.com"
+              >
+                <span class="email-text">Alangehlot@gmail.com</span>
+                <span class="copy-badge mono" id="copyBadge" data-i18n="contact.copy">Copy</span>
+              </button>
+            </div>
+
+            <div class="contact-action-stack">
+              <span class="mono contact-micro" data-i18n="contact.linksLabel">Links</span>
+              <div class="contact-link-row">
+                <a
+                  href="https://github.com/AlanGehlot/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="github-link"
+                >
+                  github.com/AlanGehlot ↗
+                </a>
+                <a
+                  href="https://www.instagram.com/alan82901/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="github-link"
+                >
+                  instagram.com/alan82901 ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="site-footer mono">
+          <span>© 2026 Alan Gehlot</span>
+          <span class="footer-mid" data-i18n="footer.mid">VUB Brussels · Business Economics</span>
+          <a href="#top" class="back-to-top" data-i18n="footer.top">Back to top ↑</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact Email Copy Popup Modal -->
+  <div
+    class="modal-backdrop"
+    id="contactModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="contactModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-sheet contact-modal-sheet">
+      <div class="modal-top">
+        <span class="mono modal-meta" data-i18n="cmodal.meta">Direct Contact</span>
+        <button
+          type="button"
+          class="modal-close mono"
+          id="contactModalClose"
+          aria-label="Close contact popup"
+          data-i18n="modal.close"
+        >
+          Close ✕
+        </button>
+      </div>
+
+      <h3 class="modal-title" id="contactModalTitle" data-i18n="cmodal.title">Let’s connect.</h3>
+      <p class="modal-desc contact-modal-desc" data-i18n="cmodal.desc">
+        Copy my email below and drop me a note anytime — happy to chat about
+        economics, quantitative projects, or software engineering.
+      </p>
+
+      <div class="contact-modal-email-row">
+        <span class="contact-modal-email">Alangehlot@gmail.com</span>
+        <button
+          type="button"
+          class="btn btn-dark contact-modal-copy"
+          id="modalCopyEmailBtn"
+          data-email="Alangehlot@gmail.com"
+          data-i18n="cmodal.copy"
+        >
+          Copy email
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div
+    class="modal-backdrop"
+    id="projectModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span class="mono modal-meta" id="modalMeta">01 / Quant · 2026</span>
+        <button
+          type="button"
+          class="modal-close mono"
+          id="modalClose"
+          aria-label="Close project details"
+          data-i18n="modal.close"
+        >
+          Close ✕
+        </button>
+      </div>
+
+      <div class="modal-preview" id="modalPreview" aria-hidden="true"></div>
+
+      <h3 class="modal-title" id="modalTitle">Project Title</h3>
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="modal-grid">
+        <div>
+          <span class="mono modal-label" data-i18n="modal.stack">Stack</span>
+          <p id="modalStack" class="modal-detail"></p>
+        </div>
+        <div>
+          <span class="mono modal-label" data-i18n="modal.hard">Why it’s hard</span>
+          <p id="modalTakeaway" class="modal-detail"></p>
+        </div>
+      </div>
+
+      <div class="modal-math-box">
+        <span class="mono modal-label" data-i18n="modal.method">Core Method &amp; Spec</span>
+        <p id="modalMethod" class="modal-method"></p>
+      </div>
+
+      <div class="modal-links">
+        <a href="#" class="btn btn-dark" id="modalLive" data-i18n="modal.live">Live preview ↗</a>
+        <a href="#" class="btn btn-outline-dark" id="modalRepo" data-i18n="modal.repo">Source code ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
